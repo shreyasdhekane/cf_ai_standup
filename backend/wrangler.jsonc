@@ -1,0 +1,33 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "backend",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-03-01",
+	"compatibility_flags": ["nodejs_compat"],
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["MyDurableObject"],
+		},
+		{
+			"tag": "v2",
+			"renamed_classes": [
+				{
+					"from": "MyDurableObject",
+					"to": "StandupSession",
+				},
+			],
+		},
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "STANDUP_SESSION",
+				"class_name": "StandupSession",
+			},
+		],
+	},
+	"observability": {
+		"enabled": true,
+	},
+}

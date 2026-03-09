@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cf_ai_standup</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo-dot"></div>
+      <div class="logo-text">cf_ai_<span>standup</span></div>
+      <div class="badge">Cloudflare Workers</div>
+    </header>
+
+    <main>
+      <div class="left-panel">
+        <div>
+          <div class="section-label">// what did you work on?</div>
+          <textarea
+            id="input"
+            placeholder="e.g. fixed auth bug, reviewed 3 PRs&#10;today: dashboard UI, deploy pipeline&#10;blockers: waiting on design approval"
+          ></textarea>
+          <div class="input-meta">
+            Paste your tasks, commits, or notes — AI will format your standup
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="generateBtn" onclick="generate()">
+            ⚡ Generate Standup
+          </button>
+          <button class="btn-secondary" onclick="loadHistory()">
+            ↻ Refresh History
+          </button>
+        </div>
+
+        <div>
+          <div class="section-label">// generated standup</div>
+          <div class="output-box" id="outputBox">
+            <div class="output-empty" id="outputEmpty">
+              <div class="icon">📋</div>
+              <div>Your standup will appear here</div>
+            </div>
+            <div
+              class="summary-text"
+              id="summaryText"
+              style="display: none"
+            ></div>
+            <button
+              class="copy-btn"
+              id="copyBtn"
+              style="display: none"
+              onclick="copySummary()"
+            >
+              copy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="history-header">
+          <div class="section-label" style="margin: 0">// standup history</div>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="history-empty">No standups yet</div>
+        </div>
+      </div>
+    </main>
+
+    <div class="status-bar">
+      <div class="status-item">
+        <div class="status-dot"></div>
+        Worker online
+      </div>
+      <div class="status-item">Durable Object · persistent memory</div>
+      <div class="status-item" id="countStatus">0 standups logged</div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
